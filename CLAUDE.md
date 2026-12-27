@@ -58,6 +58,12 @@ person confirms it.
 - **HUM-02** `[check]` Only a person releases a held-back row, by adding a line
   to `releases.csv` with their name and reason. An agent never writes that file.
 
+## Changes
+
+- **CHG-01** `[review]` Never commit to `main`. Make each change on its own branch, with a
+  plain name that says what it does. A person reviews and merges it. The steps are in
+  `CONTRIBUTING.md`.
+
 ## When something goes wrong
 
 Fix the rule first, then the output.
