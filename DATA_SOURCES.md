@@ -24,8 +24,8 @@ use.
 **Known problem:** BLS limits automated visits to its web pages, and it refused a direct
 request from a cloud computer. The sample run read a stored copy of the page from
 December 27, 2026. A new run may stop at this step. BLS offers a separate
-[data service for programs](https://www.bls.gov/developers/), which this project
-doesn't use yet.
+[data service for programs](https://www.bls.gov/developers/), and using it
+is step 2 on the [roadmap](ROADMAP.md#2-collect-prices-with-a-script).
 
 BLS published the prices, but it has not checked or approved this project's reports.
 

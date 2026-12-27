@@ -9,10 +9,11 @@ project can stop after any of them.
 | Step | Business value | Size |
 | --- | --- | --- |
 | [1. Run the agents separately](#1-run-the-agents-separately) | Shows the process doesn't depend on one person or one session | Small |
-| [2. Put the report on a web page](#2-put-the-report-on-a-web-page) | Growers can read it from a link, with no account | Medium |
-| [3. Remember decisions](#3-remember-decisions) | Nobody answers the same question twice | Small |
-| [4. Test rule changes](#4-test-rule-changes) | Shows that a fix really improved the results | Medium |
-| [5. Add more prices](#5-add-more-prices) | Gives a fuller picture of the market, sooner | Medium |
+| [2. Collect prices with a script](#2-collect-prices-with-a-script) | New reports don't stop because a website turned the AI away | Medium |
+| [3. Put the report on a web page](#3-put-the-report-on-a-web-page) | Growers can read it from a link, with no account | Medium |
+| [4. Remember decisions](#4-remember-decisions) | Nobody answers the same question twice | Small |
+| [5. Test rule changes](#5-test-rule-changes) | Shows that a fix really improved the results | Medium |
+| [6. Add more prices](#6-add-more-prices) | Gives a fuller picture of the market, sooner | Medium |
 
 ## 1. Run the agents separately
 
@@ -24,7 +25,20 @@ It comes first because the other steps rely on it.
 Code subagents through `/price-run`. Compare the handoff files with the sample run,
 and record any rule that needed changing.
 
-## 2. Put the report on a web page
+## 2. Collect prices with a script
+
+**Business view:** Today, an AI agent reads the prices from a government web page,
+and that site limits automated visits, so a new run may stop at the first step. The
+same agency offers a data service made for programs. Using it makes new reports
+dependable, which the web page and scheduled runs in step 3 need.
+
+**Technical view:** Replace `price-collector` with a script that calls the
+[BLS public data API](https://www.bls.gov/developers/) and writes the same
+`1_collected.csv`, so the later steps don't change. The collecting agent becomes a
+reviewer that checks each explanation against its linked sources. Update the contract,
+the rules and `DATA_SOURCES.md` to match.
+
+## 3. Put the report on a web page
 
 **Business view:** Today, reading a report means finding a file on GitHub, and
 making one takes a paid Claude plan. With a simple page, one person runs the process
@@ -35,7 +49,7 @@ not confirmed.
 GitHub Pages after each run. Start runs on a schedule as a cloud session, and keep the
 stop for a person before a held-back price is shown as confirmed.
 
-## 3. Remember decisions
+## 4. Remember decisions
 
 **Business view:** Today, someone can accept a doubtful price, but the next run
 doesn't know about it. After this step, each run starts from what people already
@@ -44,7 +58,7 @@ decided and why.
 **Technical view:** Carry `releases.csv` and `5_decision.md` forward as inputs to
 the next run. Add them to `contracts.py`, with tests that an agent can't write them.
 
-## 4. Test rule changes
+## 5. Test rule changes
 
 **Business view:** Today, a fix is checked by rerunning one step once. After this
 step, there is evidence that a change made the results better, and didn't make
@@ -54,15 +68,15 @@ something else worse.
 the old and the new version of a rule. Compare how often each version passes
 `check_explanation`.
 
-## 5. Add more prices
+## 6. Add more prices
 
 **Business view:** Today, the report covers monthly store prices for three crops.
 Wholesale prices would show what buyers pay before the store adds its share, and a
 run would start whenever new prices come out.
 
-**Technical view:** Add wholesale series to `series.csv` and `DATA_SOURCES.md`, with a price type column
-in the contract so that store and wholesale prices are never compared. Start a run when
-a source publishes new figures.
+**Technical view:** Add wholesale series to `series.csv` and `DATA_SOURCES.md`, with
+a price type column in the contract so that store and wholesale prices are never
+compared. Start a run when a source publishes new figures.
 
 ## A separate project: data pipelines
 
@@ -76,4 +90,4 @@ PySpark on public data, with the conventions in `CLAUDE.md`.
 ## Not planned
 
 - Agents that set prices, contact buyers or place orders.
-- A web app with accounts or logins. The page in step 2 only shows the report.
+- A web app with accounts or logins. The page in step 3 only shows the report.
