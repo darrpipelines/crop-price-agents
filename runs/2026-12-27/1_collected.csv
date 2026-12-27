@@ -1,0 +1,43 @@
+crop,month,price_usd,unit,source_url,retrieved_at
+tomatoes,2025-10,,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2025-11,1.828,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2025-12,1.840,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-01,1.791,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-02,1.902,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-03,2.255,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-04,2.689,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-05,2.489,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-06,2.154,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-07,2.003,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-08,1.977,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-09,1.992,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-10,2.084,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+tomatoes,2026-11,2.532,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt,2026-12-25T21:01Z
+romaine lettuce,2025-10,,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2025-11,3.399,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2025-12,3.466,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-01,3.379,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-02,3.560,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-03,3.607,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-04,3.195,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-05,3.624,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-06,4.021,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-07,3.469,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-08,3.286,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-09,3.312,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-10,3.490,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+romaine lettuce,2026-11,3.750,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt,2026-12-20T06:46Z
+strawberries,2025-09,2.573,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2025-10,,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2025-11,,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2025-12,3.606,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-01,3.075,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-02,2.929,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-03,2.582,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-04,2.488,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-05,2.595,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-06,2.516,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-07,2.404,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-08,2.578,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-09,2.840,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z
+strawberries,2026-10,2.806,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt,2026-11-28T17:20Z

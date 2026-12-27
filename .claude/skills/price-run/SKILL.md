@@ -1,0 +1,17 @@
+---
+name: price-run
+description: Run the crop price agents and scripts in order, and stop for a person at the end.
+disable-model-invocation: true
+---
+
+Run one price run. Use today's date as `<run_date>`, and create
+`runs/<run_date>/` if it does not exist.
+
+1. Ask the `price-collector` agent to write `1_collected.csv`.
+2. Run `python -m handoffs.check_prices runs/<run_date>`.
+3. Ask the `price-explainer` agent to write `3_explanation.md`.
+4. Run `python -m handoffs.check_explanation runs/<run_date>`. If it fails, give
+   its output to the `price-explainer` agent once. If it fails again, stop.
+5. Run `python -m handoffs.build_report runs/<run_date>`.
+6. Stop. Show the person `4_report.md` and list the held-back rows. Never write
+   `releases.csv` or `5_decision.md` yourself.

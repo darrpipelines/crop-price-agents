@@ -1,0 +1,4 @@
+crop,series_id,unit,source_url
+tomatoes,APU0000712311,usd_per_lb,https://fred.stlouisfed.org/data/APU0000712311.txt
+romaine lettuce,APU0000FL2101,usd_per_lb,https://fred.stlouisfed.org/data/APU0000FL2101.txt
+strawberries,APU0000711415,usd_per_12oz,https://fred.stlouisfed.org/data/APU0000711415.txt
