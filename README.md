@@ -12,13 +12,16 @@ Read [the business view](#the-business-view) for what it does and why, or
 
 ## The business view
 
-**The problem.** A grower who wants to set a fair price has to check several
-sources, notice figures that look wrong, and work out why prices moved. AI can do
-much of that reading, but it can also state a wrong number with confidence.
+**The problem.** Good market information is public, but it is spread across
+government data, industry reports and news, and much of it is written for
+specialists. Many growers, especially small ones, don't have the technical
+background to make sense of it all. That makes it harder for them to make accurate,
+well-informed business decisions.
 
 **What this does.** It collects the prices, sets aside any that look doubtful,
-explains the moves with links to sources, and puts everything on one page. The
-grower decides what to charge.
+explains in plain words why prices moved, with links to sources, and puts
+everything on one page. The grower doesn't have to find or decode the original data,
+and still makes the decision.
 
 **Why you can trust the result:**
 
