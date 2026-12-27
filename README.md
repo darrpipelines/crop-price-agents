@@ -7,7 +7,37 @@ written rules, narrow jobs, automatic checks, and a record of what went wrong.
 It is a simplified, public version of a crop price workflow I built. All the data
 is public.
 
-## How it works
+Read [the business view](#the-business-view) for what it does and why, or
+[the technical view](#the-technical-view) for how it is built.
+
+## The business view
+
+**The problem.** A grower who wants to set a fair price has to check several
+sources, notice figures that look wrong, and work out why prices moved. AI can do
+much of that reading, but it can also state a wrong number with confidence.
+
+**What this does.** It collects the prices, sets aside any that look doubtful,
+explains the moves with links to sources, and puts everything on one page. The
+grower decides what to charge.
+
+**Why you can trust the result:**
+
+- **Doubtful numbers don't slip through.** A price that jumps more than 20% in a
+  month waits until a person accepts it.
+- **Every reason has a source.** You can click through and check it.
+- **People make the decisions.** The AI never recommends a price or a buyer.
+- **Mistakes improve the process.** Each one leads to a clearer rule, so the same
+  mistake is less likely in later runs.
+
+**See it work.** Open
+[the report from December 27, 2026](runs/2026-12-27/4_report.md). A 21.5% jump in
+the tomato price was held back, and the report shows that the strawberry prices end
+a month early. Nobody has accepted the tomato price yet, so October is still shown
+as the latest checked month.
+
+## The technical view
+
+### How it works
 
 ```mermaid
 flowchart LR
@@ -38,14 +68,7 @@ reads it. That gives three things:
 - **A person stays in charge.** Doubtful prices are held back until someone
   releases them by name, and no agent recommends a price or a buyer.
 
-## See a real run
-
-Open [the report from December 27, 2026](runs/2026-12-27/4_report.md). The check
-held back a 21.5% jump in the tomato price. It also noticed that the strawberry
-data ended a month early. Nobody has released the tomato price yet, so the report
-still shows October as the latest checked month.
-
-## The feedback loop
+### The feedback loop
 
 When an agent gets something wrong, I fix the rule it was following, and then the
 output. A corrected output helps once. A corrected rule helps every later run.
@@ -59,7 +82,7 @@ One example from the first run: two rules contradicted each other about held-bac
 prices. The explanation followed one and broke the other, and the check caught it.
 The fix was to the rule, and the changelog says which.
 
-## Where to look
+### Where to look
 
 | File | What it is |
 | --- | --- |
@@ -74,7 +97,7 @@ Claude Code reads `CLAUDE.md` as
 [guidance, not as enforced settings](https://code.claude.com/docs/en/memory). That
 is why the rules that matter most also have a script or a test behind them.
 
-## Run it
+### Run it
 
 You need Git and Python 3.10 or later. The scripts and tests use no accounts, keys
 or settings of mine, and after setup they work offline.

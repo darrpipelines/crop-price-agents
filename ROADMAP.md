@@ -6,49 +6,60 @@ public crop prices into a report, and stopped for a person to decide.
 These are the next steps I'm considering. Each one is useful by itself, so the
 project can stop after any of them.
 
+| Step | Business value | Size |
+| --- | --- | --- |
+| [1. Run the agents separately](#1-run-the-agents-separately) | Shows the process doesn't depend on one person or one session | Small |
+| [2. Remember decisions](#2-remember-decisions) | Nobody answers the same question twice | Small |
+| [3. Test rule changes](#3-test-rule-changes) | Shows that a fix really improved the results | Medium |
+| [4. Add more prices](#4-add-more-prices) | Gives a fuller picture of the market, sooner | Medium |
+
 ## 1. Run the agents separately
 
-**Today:** One Claude session played both agent roles for the sample run.
+**Business view:** Today, one AI session played both roles in the sample. Splitting
+them shows that the written instructions work without anyone filling in the gaps.
+It comes first because the other steps rely on it.
 
-**Next:** Start the collecting agent and the explaining agent as two separate
-agents, each seeing only its own instructions and files. Then compare their report
-with the sample.
+**Technical view:** Run `price-collector` and `price-explainer` as separate Claude
+Code subagents through `/price-run`. Compare the handoff files with the sample run,
+and record any rule that needed changing.
 
-**Why:** It proves that the written instructions are clear enough by themselves.
-This comes first because the rest builds on it. It is a small step.
+## 2. Remember decisions
 
-## 2. Remember what the person decided
+**Business view:** Today, someone can accept a doubtful price, but the next run
+doesn't know about it. After this step, each run starts from what people already
+decided and why.
 
-**Today:** A person can release a held-back price, but the next run doesn't know
-about it.
+**Technical view:** Carry `releases.csv` and `5_decision.md` forward as inputs to
+the next run. Add them to `contracts.py`, with tests that an agent can't write them.
 
-**Next:** Each run starts by reading the earlier decisions and the reasons given.
+## 3. Test rule changes
 
-**Why:** Nobody has to answer the same question twice. It is a small step.
+**Business view:** Today, a fix is checked by rerunning one step once. After this
+step, there is evidence that a change made the results better, and didn't make
+something else worse.
 
-## 3. Test a rule before trusting it
+**Technical view:** Run the explaining agent several times on the same input, under
+the old and the new version of a rule. Compare how often each version passes
+`check_explanation`.
 
-**Today:** When something goes wrong, I fix the rule and rerun that step once.
+## 4. Add more prices
 
-**Next:** Run the old rule and the new rule on the same data, several times, and
-compare the results.
+**Business view:** Today, the report covers monthly store prices for three crops.
+Wholesale prices would show what buyers pay before the store adds its share, and a
+run would start whenever new prices come out.
 
-**Why:** It shows whether a rule change really helped. It is a medium step.
-
-## 4. Add more price sources
-
-**Today:** The prices are monthly store prices for three crops.
-
-**Next:** Add wholesale prices, and start a run whenever new prices are published.
-
-**Why:** It shows that the same handoffs still work with more data. It is a medium
-step.
+**Technical view:** Add wholesale series to `series.csv`, with a price type column
+in the contract so that store and wholesale prices are never compared. Start runs on
+the release schedule.
 
 ## A separate project: data pipelines
 
-I also want to use this way of working on a data engineering project: raw, cleaned
-and summary tables (bronze, silver and gold) in Apache Iceberg, built with PySpark
-from written rules. It will have its own repo, because it is a different project.
+**Business view:** The same way of working, with written rules, checks and a record
+of mistakes, applied to building data pipelines. It will have its own repo, because
+it is a different project.
+
+**Technical view:** Bronze, silver and gold tables in Apache Iceberg, built with
+PySpark on public data, with the conventions in `CLAUDE.md`.
 
 ## Not planned
 
