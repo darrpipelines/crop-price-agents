@@ -9,9 +9,10 @@ project can stop after any of them.
 | Step | Business value | Size |
 | --- | --- | --- |
 | [1. Run the agents separately](#1-run-the-agents-separately) | Shows the process doesn't depend on one person or one session | Small |
-| [2. Remember decisions](#2-remember-decisions) | Nobody answers the same question twice | Small |
-| [3. Test rule changes](#3-test-rule-changes) | Shows that a fix really improved the results | Medium |
-| [4. Add more prices](#4-add-more-prices) | Gives a fuller picture of the market, sooner | Medium |
+| [2. Put the report on a web page](#2-put-the-report-on-a-web-page) | Growers can read it from a link, with no account | Medium |
+| [3. Remember decisions](#3-remember-decisions) | Nobody answers the same question twice | Small |
+| [4. Test rule changes](#4-test-rule-changes) | Shows that a fix really improved the results | Medium |
+| [5. Add more prices](#5-add-more-prices) | Gives a fuller picture of the market, sooner | Medium |
 
 ## 1. Run the agents separately
 
@@ -23,7 +24,18 @@ It comes first because the other steps rely on it.
 Code subagents through `/price-run`. Compare the handoff files with the sample run,
 and record any rule that needed changing.
 
-## 2. Remember decisions
+## 2. Put the report on a web page
+
+**Business view:** Today, reading a report means finding a file on GitHub, and
+making one takes a paid Claude plan. With a simple page, one person runs the process
+and growers only open a link. Prices that nobody has accepted yet would be marked as
+not confirmed.
+
+**Technical view:** Build a static page from the checked files, and publish it with
+GitHub Pages after each run. Start runs on a schedule as a cloud session, and keep the
+stop for a person before a held-back price is shown as confirmed.
+
+## 3. Remember decisions
 
 **Business view:** Today, someone can accept a doubtful price, but the next run
 doesn't know about it. After this step, each run starts from what people already
@@ -32,7 +44,7 @@ decided and why.
 **Technical view:** Carry `releases.csv` and `5_decision.md` forward as inputs to
 the next run. Add them to `contracts.py`, with tests that an agent can't write them.
 
-## 3. Test rule changes
+## 4. Test rule changes
 
 **Business view:** Today, a fix is checked by rerunning one step once. After this
 step, there is evidence that a change made the results better, and didn't make
@@ -42,15 +54,15 @@ something else worse.
 the old and the new version of a rule. Compare how often each version passes
 `check_explanation`.
 
-## 4. Add more prices
+## 5. Add more prices
 
 **Business view:** Today, the report covers monthly store prices for three crops.
 Wholesale prices would show what buyers pay before the store adds its share, and a
 run would start whenever new prices come out.
 
 **Technical view:** Add wholesale series to `series.csv`, with a price type column
-in the contract so that store and wholesale prices are never compared. Start runs on
-the release schedule.
+in the contract so that store and wholesale prices are never compared. Start a run when
+a source publishes new figures.
 
 ## A separate project: data pipelines
 
@@ -64,4 +76,4 @@ PySpark on public data, with the conventions in `CLAUDE.md`.
 ## Not planned
 
 - Agents that set prices, contact buyers or place orders.
-- A web app or a hosted service.
+- A web app with accounts or logins. The page in step 2 only shows the report.

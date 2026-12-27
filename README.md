@@ -7,8 +7,10 @@ written rules, narrow jobs, automatic checks, and a record of what went wrong.
 It is a simplified, public version of a crop price workflow I built. All the data
 is public.
 
-Read [the business view](#the-business-view) for what it does and why, or
-[the technical view](#the-technical-view) for how it is built.
+- **Want to use it?** [How to use this](HOW_TO_USE.md) explains it without technical
+  terms.
+- **Want to know what it does and why?** Read [the business view](#the-business-view).
+- **Want to know how it is built?** Read [the technical view](#the-technical-view).
 
 ## The business view
 
@@ -94,6 +96,7 @@ The fix was to the rule, and the changelog says which.
 | [handoffs/contracts.py](handoffs/contracts.py) | Which step reads and writes which file |
 | [handoffs/](handoffs) | The scripts that check prices, check the explanation and build the report |
 | [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md) | What went wrong, and which rule changed |
+| [HOW_TO_USE.md](HOW_TO_USE.md) | A plain guide to reading a report or making one in a browser |
 | [ROADMAP.md](ROADMAP.md) | Where this could go next |
 
 Claude Code reads `CLAUDE.md` as
