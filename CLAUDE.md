@@ -63,6 +63,9 @@ person confirms it.
 - **CHG-01** `[review]` Never commit to `main`. Make each change on its own branch, with a
   plain name that says what it does. A person reviews and merges it. The steps are in
   `CONTRIBUTING.md`.
+- **CHG-02** `[review]` Before opening a pull request, work through
+  `REVIEW_CHECKLIST.md` on the final version, and fill in the pull request template.
+  Report every "no" and everything you couldn't check.
 
 ## When something goes wrong
 

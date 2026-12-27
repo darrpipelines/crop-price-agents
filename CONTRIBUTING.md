@@ -33,15 +33,17 @@ gitGraph
    ruff format --check .
    ```
 
-4. Push the branch, and open a pull request into `main`:
+4. Work through the [review checklist](REVIEW_CHECKLIST.md), and fix what it finds.
+5. Push the branch, and open a pull request into `main`. GitHub fills in a template that
+   asks what changed, why, and how it was checked:
 
    ```
    git push -u origin add-wholesale-prices
    ```
 
-5. Wait for the checks to pass on Windows, Mac and Linux. Then the owner reviews the
+6. Wait for the checks to pass on Windows, Mac and Linux. Then the owner reviews the
    change and merges it.
-6. Delete the branch.
+7. Delete the branch.
 
 ## Rules
 

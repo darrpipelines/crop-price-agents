@@ -101,6 +101,7 @@ The fix was to the rule, and the changelog says which.
 | [DATA_SOURCES.md](DATA_SOURCES.md) | Where the prices and explanations come from |
 | [HOW_TO_USE.md](HOW_TO_USE.md) | A plain guide to reading a report or making one in a browser |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How a change gets from its own branch into `main` |
+| [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) | What an agent checks before it asks for a review |
 | [ROADMAP.md](ROADMAP.md) | Where this could go next |
 
 Claude Code reads `CLAUDE.md` as
