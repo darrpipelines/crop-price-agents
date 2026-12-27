@@ -3,6 +3,18 @@
 Each entry records a mistake, and the rule that changed because of it. Entries
 come only from mistakes that really happened in this repo. The newest is first.
 
+## 2026-12-27: Two limits on the agents were only words
+
+- **What went wrong:** The agents read web pages and can write files. Nothing but their
+  instructions kept a misleading page from getting an agent to change the project's
+  rules or scripts, or to release a held-back price.
+- **Found by:** A security review before publishing. Nothing had been misused.
+- **Rule added:** HND-07. Claude's file tools now ask a person before changing rules,
+  scripts or tests, and can't write `releases.csv` or `5_decision.md` at all.
+- **Now enforced by:** `.claude/settings.json`, and `test_settings_protect_the_project`
+  keeps those entries in place. It covers the file tools, not shell commands. The two
+  agents have no shell.
+
 ## 2026-12-27: The price source's terms didn't fit this use
 
 - **What went wrong:** The prices were read from FRED, a site that republishes them.

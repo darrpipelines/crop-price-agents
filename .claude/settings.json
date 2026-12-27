@@ -2,5 +2,18 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "attribution": {
     "sessionUrl": false
+  },
+  "permissions": {
+    "deny": [
+      "Edit(/runs/**/releases.csv)",
+      "Edit(/runs/**/5_decision.md)"
+    ],
+    "ask": [
+      "Edit(/CLAUDE.md)",
+      "Edit(/.claude/**)",
+      "Edit(/.github/**)",
+      "Edit(/handoffs/**)",
+      "Edit(/tests/**)"
+    ]
   }
 }

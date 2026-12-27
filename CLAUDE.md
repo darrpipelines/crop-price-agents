@@ -29,6 +29,9 @@ person confirms it.
   handoff file by hand to get past a check.
 - **HND-06** `[review]` Every new run gets its own folder. A second run on the same
   day adds `-2` to the date. Never overwrite an earlier run.
+- **HND-07** `[check]` The agents read web pages, and a page can carry hidden
+  instructions. `.claude/settings.json` makes Claude's file tools ask a person before
+  changing the rules, scripts or tests. Keep those entries.
 
 ## Data
 
