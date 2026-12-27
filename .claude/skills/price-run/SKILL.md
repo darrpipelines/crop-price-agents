@@ -9,7 +9,12 @@ Run one price run in a new folder. Use today's date as `<run_date>`. If
 write into the folder of an earlier run, unless the person asks you to repeat that run
 after releasing a price.
 
-1. Ask the `price-collector` agent to write `1_collected.csv`.
+1. Ask the `price-collector` agent to write `1_collected.csv`. If it could not read a
+   source, stop, delete nothing from earlier runs, and tell the person in plain words:
+   - which website could not be opened, and that no price was guessed
+   - if network settings blocked it: "Add this site under Allowed domains in your
+     environment's Network access settings, then type /price-run in a new session.
+     HOW_TO_USE.md shows each step."
 2. Run `python -m handoffs.check_prices runs/<run_date>`.
 3. Ask the `price-explainer` agent to write `3_explanation.md`.
 4. Run `python -m handoffs.check_explanation runs/<run_date>`. If it fails, give

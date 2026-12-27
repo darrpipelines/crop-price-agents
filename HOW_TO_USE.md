@@ -25,9 +25,10 @@ restaurant would pay a grower, and prices near you may differ.
 
 ## Make your own report in a browser
 
-> **Not tested yet.** These steps follow the
-> [Claude Code guide](https://code.claude.com/docs/en/web-quickstart), but nobody
-> has tried them with this project from start to finish.
+> **Still being tested.** The first try started correctly and then stopped, because
+> the price site was blocked. The steps below now cover that, but nobody has finished
+> a run this way yet. They follow the
+> [Claude Code guide](https://code.claude.com/docs/en/web-quickstart).
 
 **What you need**
 
@@ -35,7 +36,7 @@ restaurant would pay a grower, and prices near you may differ.
   usage limits.
 - A free [GitHub](https://github.com/signup) account. Your reports are saved there.
 
-**Set it up once**
+### Set it up once
 
 1. Sign in to GitHub, come back to this project's page, and press **Fork** near the
    top right. Then press **Create fork**. This gives you your own copy. A copy of a
@@ -44,8 +45,35 @@ restaurant would pay a grower, and prices near you may differ.
 3. When Claude asks to connect GitHub, say yes. If it offers to install the Claude
    GitHub App, say yes to that too, and choose your copy. That lets it save your
    reports.
+4. Let Claude reach the price sites, as described next.
 
-**Make a report**
+### Let Claude reach the price sites
+
+For safety, Claude's cloud computer can open only a short list of websites. The site
+with the prices isn't on it, so you need to add it once.
+
+1. Go to **claude.ai/code** and start a new session, but don't send a message yet.
+2. Open the first menu in the row under the message box, and find **Default** under
+   **Environments** or **Cloud**.
+3. Point at **Default**, select the settings icon that appears on its right, then
+   select **Network access**.
+4. Choose **Limited**, and leave **Allow package managers** checked.
+5. In **Allowed domains**, type these three lines:
+
+   ```
+   fred.stlouisfed.org
+   *.usda.gov
+   ag.purdue.edu
+   ```
+
+   The first has the prices, and nothing works without it. The other two help Claude
+   explain why prices moved.
+6. Press **Save changes**, then start a new session.
+
+This lets Claude open those sites in every session that uses **Default**. All three
+are public information sites.
+
+### Make a report
 
 1. Go to **claude.ai/code**.
 2. Start a new session.
@@ -57,10 +85,12 @@ restaurant would pay a grower, and prices near you may differ.
 
 That's all: `/price-run` is the only command you need.
 
-If Claude says it can't reach a price source, it leaves that crop out and tells you.
-It is not allowed to guess a price.
+**If Claude says a site is blocked,** go back to
+[Let Claude reach the price sites](#let-claude-reach-the-price-sites), add the site it
+names, and type `/price-run` again in a new session. Claude stops instead of guessing
+a price.
 
-**Accept a price that was held back**
+### Accept a price that was held back
 
 Only do this if you have checked the price and believe it. Claude is not allowed to
 do it for you.

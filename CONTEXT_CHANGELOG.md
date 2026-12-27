@@ -3,6 +3,18 @@
 Each entry records a mistake, and the rule that changed because of it. Entries
 come only from mistakes that really happened in this repo. The newest is first.
 
+## 2026-12-27: The first browser run stopped at a blocked website
+
+- **What went wrong:** The cloud environment did not allow the site that publishes the
+  prices. The run stopped as it should, but the guide never mentioned this setting,
+  and the instructions didn't say what to tell the person.
+- **Found by:** The first real run in a browser, started by a person following the
+  guide.
+- **Rule changed:** COL-04 now asks the agent to name the site and say why it failed.
+  The run instructions now give the exact words to show. EXP-06 is new, because the
+  same limit applies to the pages used as sources: link only pages that were opened.
+- **Now enforced by:** Review only. The setup step is in `HOW_TO_USE.md`.
+
 ## 2026-12-27: A second run on the same day would replace the first
 
 - **What went wrong:** The run instructions used the date as the folder name and
