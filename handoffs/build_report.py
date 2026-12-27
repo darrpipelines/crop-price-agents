@@ -42,7 +42,7 @@ def build(run_date: str, checked: list[dict], held_back: list[dict], explanation
         [
             f"# Crop prices, run of {run_date}",
             "",
-            "U.S. city average retail prices, published by the Bureau of Labor Statistics on FRED.",
+            "U.S. city average store prices, published by the U.S. Bureau of Labor Statistics.",
             "",
             *price_table(checked),
             "",

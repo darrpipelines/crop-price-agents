@@ -3,6 +3,21 @@
 Each entry records a mistake, and the rule that changed because of it. Entries
 come only from mistakes that really happened in this repo. The newest is first.
 
+## 2026-12-27: The price source's terms didn't fit this use
+
+- **What went wrong:** The prices were read from FRED, a site that republishes them.
+  Its [terms](https://fred.stlouisfed.org/legal/) don't allow automated extraction or
+  storing its content. The rules never asked anyone to check.
+- **Found by:** Checking reuse terms while listing the data sources.
+- **Rules added:** DAT-06, list every source in `DATA_SOURCES.md`. DAT-07, read a price
+  source's terms before using it.
+- **What else changed:** The prices now come straight from the Bureau of Labor
+  Statistics, which published them first and puts them in the public domain. The first
+  sample run was removed and replaced by a new one. The older entries below describe
+  the removed run.
+- **Now enforced by:** `test_every_source_is_listed`, for the listing. Reading the terms
+  (DAT-07) is still up to a person.
+
 ## 2026-12-27: The first browser run stopped at a blocked website
 
 - **What went wrong:** The cloud environment did not allow the site that publishes the
@@ -13,7 +28,9 @@ come only from mistakes that really happened in this repo. The newest is first.
 - **Rule changed:** COL-04 now asks the agent to name the site and say why it failed.
   The run instructions now give the exact words to show. EXP-06 is new, because the
   same limit applies to the pages used as sources: link only pages that were opened.
-- **Now enforced by:** Review only. The setup step is in `HOW_TO_USE.md`.
+- **Second attempt:** The site was then allowed, but the run was repeated in the session
+  that was already open, and it was still blocked. The guide now says to start a new one.
+- **Now enforced by:** Review only. The setup steps are in `HOW_TO_USE.md`.
 
 ## 2026-12-27: A second run on the same day would replace the first
 

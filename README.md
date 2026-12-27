@@ -35,10 +35,12 @@ and still makes the decision.
   mistake is less likely in later runs.
 
 **See it work.** Open
-[the report from December 27, 2026](runs/2026-12-27/4_report.md). A 21.5% jump in
-the tomato price was held back, and the report shows that the strawberry prices end
-a month early. Nobody has accepted the tomato price yet, so October is still shown
-as the latest checked month.
+[the sample report from December 27, 2026](runs/2026-12-27-2/4_report.md). Tomatoes
+jumped 21.5% in a month and strawberries 25.7%, so both new prices were held back.
+Nobody has accepted them yet, so the report still shows October for those two crops.
+
+**Where the numbers come from.** [Data sources](DATA_SOURCES.md) lists every source,
+what it is used for and how often it is updated.
 
 ## The technical view
 
@@ -96,6 +98,7 @@ The fix was to the rule, and the changelog says which.
 | [handoffs/contracts.py](handoffs/contracts.py) | Which step reads and writes which file |
 | [handoffs/](handoffs) | The scripts that check prices, check the explanation and build the report |
 | [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md) | What went wrong, and which rule changed |
+| [DATA_SOURCES.md](DATA_SOURCES.md) | Where the prices and explanations come from |
 | [HOW_TO_USE.md](HOW_TO_USE.md) | A plain guide to reading a report or making one in a browser |
 | [ROADMAP.md](ROADMAP.md) | Where this could go next |
 
@@ -137,13 +140,13 @@ python -m pip install -e ".[dev]"
 Then, on any system, repeat the script steps of the sample run and run the tests:
 
 ```
-python -m handoffs.check_prices runs/2026-12-27
-python -m handoffs.check_explanation runs/2026-12-27
-python -m handoffs.build_report runs/2026-12-27
+python -m handoffs.check_prices runs/2026-12-27-2
+python -m handoffs.check_explanation runs/2026-12-27-2
+python -m handoffs.build_report runs/2026-12-27-2
 python -m pytest
 ```
 
-The files in `runs/2026-12-27` should come out exactly as they were.
+The files in `runs/2026-12-27-2` should come out exactly as they were.
 
 To make a new run with the agents, open the repo in
 [Claude Code](https://code.claude.com/docs) and type `/price-run`. That part needs
@@ -152,13 +155,13 @@ your own Claude account and an internet connection.
 ## What this version does not show yet
 
 One Claude session produced the sample run by following each agent's instructions
-in order. The agents have not yet run as separate subagents. That is the next
-step on the [roadmap](ROADMAP.md).
+in order. In a first test in a browser, the collecting agent did run separately, but
+it couldn't reach the price site and stopped. A complete run with separate agents is
+the next step on the [roadmap](ROADMAP.md).
 
 Claude wrote the code and the first draft of the rules, under my direction.
 
 ## Data
 
-Prices are U.S. city averages from the U.S. Bureau of Labor Statistics, published
-on [FRED](https://fred.stlouisfed.org/) by the Federal Reserve Bank of St. Louis.
-The series are listed in [handoffs/series.csv](handoffs/series.csv).
+Prices are U.S. city averages from the U.S. Bureau of Labor Statistics.
+[DATA_SOURCES.md](DATA_SOURCES.md) lists every source and its terms.

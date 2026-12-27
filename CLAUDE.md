@@ -43,6 +43,10 @@ person confirms it.
   change. A held-back price does not count as accepted.
 - **DAT-05** `[check]` When a crop's newest month is behind the other crops, list
   the missing month as held back. An old price must never look like the latest.
+- **DAT-06** `[check]` List every source in `DATA_SOURCES.md`.
+- **DAT-07** `[review]` Before adding a price source, read its terms. Use it only if
+  they allow automated reading and publishing the data. A source that explains a move
+  is only summarized and linked. Never copy its text.
 
 ## People
 

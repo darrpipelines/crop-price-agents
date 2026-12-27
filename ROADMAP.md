@@ -60,7 +60,7 @@ the old and the new version of a rule. Compare how often each version passes
 Wholesale prices would show what buyers pay before the store adds its share, and a
 run would start whenever new prices come out.
 
-**Technical view:** Add wholesale series to `series.csv`, with a price type column
+**Technical view:** Add wholesale series to `series.csv` and `DATA_SOURCES.md`, with a price type column
 in the contract so that store and wholesale prices are never compared. Start a run when
 a source publishes new figures.
 

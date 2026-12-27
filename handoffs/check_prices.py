@@ -11,6 +11,7 @@ from handoffs.contracts import (
     COLUMNS,
     HELD_BACK,
     RELEASES,
+    SERIES_COLUMNS,
     SERIES_FILE,
     read_rows,
     write_rows,
@@ -125,10 +126,7 @@ def missing_latest(collected: list[dict]) -> list[dict]:
 
 
 def main(run_dir: Path) -> None:
-    units = {
-        row["crop"]: row["unit"]
-        for row in read_rows(SERIES_FILE, ["crop", "series_id", "unit", "source_url"])
-    }
+    units = {row["crop"]: row["unit"] for row in read_rows(SERIES_FILE, SERIES_COLUMNS)}
     collected = read_rows(run_dir / COLLECTED, COLUMNS[COLLECTED])
     releases_file = run_dir / RELEASES
     releases = read_rows(releases_file, COLUMNS[RELEASES]) if releases_file.exists() else []

@@ -35,9 +35,9 @@ jobs:
           source .venv/bin/activate
           python -m pip install -e ".[dev]"
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
-      - run: python -m handoffs.check_prices runs/2026-12-27
-      - run: python -m handoffs.check_explanation runs/2026-12-27
-      - run: python -m handoffs.build_report runs/2026-12-27
+      - run: python -m handoffs.check_prices runs/2026-12-27-2
+      - run: python -m handoffs.check_explanation runs/2026-12-27-2
+      - run: python -m handoffs.build_report runs/2026-12-27-2
       - run: python -m pytest
       - name: The sample run must come out unchanged
         run: git diff --exit-code

@@ -11,9 +11,11 @@ You collect public prices. You do not judge or explain them.
 
 For every series in `handoffs/series.csv`:
 
-1. Read the source page for the series.
-2. Write one row for each of the latest 14 months on the page, with the columns
-   listed in `handoffs/contracts.py`.
+1. Read its source page once, and find the row named in `page_item`. Use the U.S. city
+   average columns, not the columns for a region.
+2. Write one row for each month the page shows: a year ago, the month before, and the
+   latest. Use the columns listed in `handoffs/contracts.py`, and write months as
+   `2026-11`. Skip the percent change columns.
 
 Rules:
 

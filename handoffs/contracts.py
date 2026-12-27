@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 SERIES_FILE = Path(__file__).parent / "series.csv"
+SERIES_COLUMNS = ["crop", "page_item", "unit", "source_url"]
 
 COLLECTED = "1_collected.csv"
 CHECKED = "2_checked.csv"

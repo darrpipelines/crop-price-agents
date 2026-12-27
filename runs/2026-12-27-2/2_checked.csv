@@ -1,0 +1,7 @@
+crop,month,price_usd,unit,change_1m_pct,change_12m_pct
+tomatoes,2025-11,1.828,usd_per_lb,,
+tomatoes,2026-10,2.084,usd_per_lb,,
+romaine lettuce,2025-11,3.399,usd_per_lb,,
+romaine lettuce,2026-10,3.490,usd_per_lb,,
+romaine lettuce,2026-11,3.750,usd_per_lb,7.4,10.3
+strawberries,2026-10,2.806,usd_per_12oz,,

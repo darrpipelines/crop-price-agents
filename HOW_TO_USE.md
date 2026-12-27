@@ -11,7 +11,7 @@ If you are comfortable with a command line, follow
 
 ## Read a report
 
-Open [the sample report](runs/2026-12-27/4_report.md). It has four parts:
+Open [the sample report](runs/2026-12-27-2/4_report.md). It has four parts:
 
 | Part | What it tells you |
 | --- | --- |
@@ -25,7 +25,7 @@ restaurant would pay a grower, and prices near you may differ.
 
 ## Make your own report in a browser
 
-> **Still being tested.** The first try started correctly and then stopped, because
+> **Still being tested.** The first tries started correctly and then stopped, because
 > the price site was blocked. The steps below now cover that, but nobody has finished
 > a run this way yet. They follow the
 > [Claude Code guide](https://code.claude.com/docs/en/web-quickstart).
@@ -61,14 +61,15 @@ with the prices isn't on it, so you need to add it once.
 5. In **Allowed domains**, type these three lines:
 
    ```
-   fred.stlouisfed.org
+   www.bls.gov
    *.usda.gov
    ag.purdue.edu
    ```
 
    The first has the prices, and nothing works without it. The other two help Claude
-   explain why prices moved.
-6. Press **Save changes**, then start a new session.
+   explain why prices moved. [Data sources](DATA_SOURCES.md) says more about each.
+6. Press **Save changes**, then start a new session. A session that was already open
+   may not notice the change.
 
 This lets Claude open those sites in every session that uses **Default**. All three
 are public information sites.
