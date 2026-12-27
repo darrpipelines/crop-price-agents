@@ -10,7 +10,7 @@ project can stop after any of them.
 | --- | --- | --- |
 | [1. Run the agents separately](#1-run-the-agents-separately) | Shows the process doesn't depend on one person or one session | Small |
 | [2. Collect prices with a script](#2-collect-prices-with-a-script) | New reports don't stop because a website turned the AI away | Medium |
-| [3. Put the report on a web page](#3-put-the-report-on-a-web-page) | Growers can read it from a link, with no account | Medium |
+| [3. Put the report on a web page](#3-put-the-report-on-a-web-page) | Growers can read it and see charts from a link, with no account | Medium |
 | [4. Remember decisions](#4-remember-decisions) | Nobody answers the same question twice | Small |
 | [5. Test rule changes](#5-test-rule-changes) | Shows that a fix really improved the results | Medium |
 | [6. Add more prices](#6-add-more-prices) | Gives a fuller picture of the market, sooner | Medium |
@@ -42,11 +42,14 @@ the rules and `DATA_SOURCES.md` to match.
 
 **Business view:** Today, reading a report means finding a file on GitHub, and
 making one takes a paid Claude plan. With a simple page, one person runs the process
-and growers only open a link. Prices that nobody has accepted yet would be marked as
-not confirmed.
+and growers only open a link. A market page would show the same prices as charts, so a
+trend is easy to see. Prices that nobody has accepted yet would be marked as not
+confirmed.
 
-**Technical view:** Build a static page from the checked files, and publish it with
-GitHub Pages after each run. Start runs on a schedule as a cloud session, and keep the
+**Technical view:** Build two static pages with a script: the report, and a market page
+with a chart for each crop. Use only the checked and held-back files in `runs/`, and
+keep past months from run to run so the charts have a history. Publish with GitHub
+Pages after each run. Start runs on a schedule as a cloud session, and keep the
 stop for a person before a held-back price is shown as confirmed.
 
 ## 4. Remember decisions
