@@ -3,6 +3,16 @@
 Each entry records a mistake, and the rule that changed because of it. Entries
 come only from mistakes that really happened in this repo. The newest is first.
 
+## 2026-12-27: A second run on the same day would replace the first
+
+- **What went wrong:** The run instructions used the date as the folder name and
+  said nothing about a folder that already existed. A new run on the day of the
+  sample run would have written over it.
+- **Found by:** Rereading the instructions before the first test in a browser. No
+  run was lost.
+- **Rule added:** HND-06. Every new run gets its own folder.
+- **Now enforced by:** Review only.
+
 ## 2026-12-27: A sourced figure had no source beside it
 
 - **What went wrong:** The explanation said romaine fell "about 75%" at the

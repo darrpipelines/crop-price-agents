@@ -4,8 +4,10 @@ description: Run the crop price agents and scripts in order, and stop for a pers
 disable-model-invocation: true
 ---
 
-Run one price run. Use today's date as `<run_date>`, and create
-`runs/<run_date>/` if it does not exist.
+Run one price run in a new folder. Use today's date as `<run_date>`. If
+`runs/<run_date>/` already exists, use `<run_date>-2`, then `-3`, and so on. Never
+write into the folder of an earlier run, unless the person asks you to repeat that run
+after releasing a price.
 
 1. Ask the `price-collector` agent to write `1_collected.csv`.
 2. Run `python -m handoffs.check_prices runs/<run_date>`.

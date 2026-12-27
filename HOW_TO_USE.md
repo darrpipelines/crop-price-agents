@@ -37,20 +37,25 @@ restaurant would pay a grower, and prices near you may differ.
 
 **Set it up once**
 
-1. Sign in to GitHub and [make your own copy of this project](https://github.com/darrpipelines/crop-price-agents/fork).
-   Press **Create fork**. Your copy of a public project is public too.
-2. Open [claude.ai/code](https://claude.ai/code), sign in, and connect GitHub when
-   it asks.
-3. If it offers to install the Claude GitHub App, accept, and give it access to
-   your copy, so that it can save reports there.
+1. Sign in to GitHub, come back to this project's page, and press **Fork** near the
+   top right. Then press **Create fork**. This gives you your own copy. A copy of a
+   public project is public too.
+2. In your browser, go to **claude.ai/code** and sign in.
+3. When Claude asks to connect GitHub, say yes. If it offers to install the Claude
+   GitHub App, say yes to that too, and choose your copy. That lets it save your
+   reports.
 
 **Make a report**
 
-1. At [claude.ai/code](https://claude.ai/code), choose your copy of
-   `crop-price-agents` below the message box.
-2. Type `/price-run` and press Enter.
-3. Wait until Claude shows you the report. It also lists any prices that were held
-   back.
+1. Go to **claude.ai/code**.
+2. Start a new session.
+3. Choose your copy of `crop-price-agents` from the list of repositories, near the
+   message box.
+4. Type `/price-run` in the message box.
+5. Press Enter, and wait. Claude shows you the report when it is done, and lists any
+   prices that were held back.
+
+That's all: `/price-run` is the only command you need.
 
 If Claude says it can't reach a price source, it leaves that crop out and tells you.
 It is not allowed to guess a price.

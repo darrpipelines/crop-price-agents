@@ -27,6 +27,8 @@ person confirms it.
   a shell.
 - **HND-05** `[review]` Stop at the first step that fails. Never repair a
   handoff file by hand to get past a check.
+- **HND-06** `[review]` Every new run gets its own folder. A second run on the same
+  day adds `-2` to the date. Never overwrite an earlier run.
 
 ## Data
 
