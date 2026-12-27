@@ -72,7 +72,7 @@ def main(run_dir: Path) -> None:
         read_rows(run_dir / HELD_BACK, COLUMNS[HELD_BACK]),
         (run_dir / EXPLANATION).read_text(encoding="utf-8"),
     )
-    (run_dir / REPORT).write_text(report, encoding="utf-8")
+    (run_dir / REPORT).write_text(report, encoding="utf-8", newline="\n")
     print(f"Wrote {run_dir / REPORT}")
 
 

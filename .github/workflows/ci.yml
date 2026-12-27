@@ -7,13 +7,39 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
-      - run: pip install -e ".[dev]"
+          python-version: ${{ matrix.python }}
+      # Follow the setup steps in the README.
+      - name: Set up on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          py -${{ matrix.python }} -m venv .venv
+          .venv\Scripts\python -m pip install -e ".[dev]"
+          .venv\Scripts\Activate.ps1
+          python -c "import sys; print(sys.prefix)"
+          "$PWD\.venv\Scripts" >> $env:GITHUB_PATH
+      - name: Set up on Mac or Linux
+        if: runner.os != 'Windows'
+        run: |
+          python3 -m venv .venv
+          source .venv/bin/activate
+          python -m pip install -e ".[dev]"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - run: python -m handoffs.check_prices runs/2026-12-27
+      - run: python -m handoffs.check_explanation runs/2026-12-27
+      - run: python -m handoffs.build_report runs/2026-12-27
+      - run: python -m pytest
+      - name: The sample run must come out unchanged
+        run: git diff --exit-code
       - run: ruff check .
       - run: ruff format --check .
-      - run: python -m pytest

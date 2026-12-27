@@ -19,4 +19,4 @@ def test_run_rebuilds_to_the_same_files(run, tmp_path):
     check_explanation.main(copy)
     build_report.main(copy)
     for name in (CHECKED, HELD_BACK, REPORT):
-        assert (copy / name).read_text() == (run / name).read_text()
+        assert (copy / name).read_bytes() == (run / name).read_bytes()

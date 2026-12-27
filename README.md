@@ -76,18 +76,49 @@ is why the rules that matter most also have a script or a test behind them.
 
 ## Run it
 
-The checks and tests need Python 3.10 or later. They need no AI account.
+You need Git and Python 3.10 or later. The scripts and tests use no accounts, keys
+or settings of mine, and after setup they work offline.
+
+Get the code:
+
+```
+git clone https://github.com/darrpipelines/crop-price-agents
+cd crop-price-agents
+```
+
+Set it up on Windows, in PowerShell:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install -e ".[dev]"
+.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks the last line, run
+`Set-ExecutionPolicy -Scope Process RemoteSigned` and try it again.
+
+Set it up on Mac or Linux:
 
 ```bash
-pip install -e ".[dev]"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+```
+
+Then, on any system, repeat the script steps of the sample run and run the tests:
+
+```
 python -m handoffs.check_prices runs/2026-12-27
 python -m handoffs.check_explanation runs/2026-12-27
 python -m handoffs.build_report runs/2026-12-27
 python -m pytest
 ```
 
+The files in `runs/2026-12-27` should come out exactly as they were.
+
 To make a new run with the agents, open the repo in
-[Claude Code](https://code.claude.com/docs) and type `/price-run`.
+[Claude Code](https://code.claude.com/docs) and type `/price-run`. That part needs
+your own Claude account and an internet connection.
 
 ## What this version does not show yet
 
