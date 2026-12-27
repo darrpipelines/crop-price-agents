@@ -1,0 +1,55 @@
+# Context changelog
+
+Each entry records a mistake, and the rule that changed because of it. Entries
+come only from mistakes that really happened in this repo. The newest is first.
+
+## 2026-12-27: A sourced figure had no source beside it
+
+- **What went wrong:** The explanation said romaine fell "about 75%" at the
+  shipping point. The source was linked one sentence earlier, so a reader could
+  take the figure for one of our own checked numbers.
+- **Found by:** `check_explanation`, on the first draft of the first run.
+- **Rule changed:** EXP-02 asked for a link for every reason. It now asks for the
+  link in the same sentence as the figure.
+- **Now enforced by:** `check_explanation`, which already rejected the sentence.
+  The rule had been vaguer than the check.
+
+## 2026-12-27: Two rules disagreed about held-back prices
+
+- **What went wrong:** EXP-01 allowed figures only from `2_checked.csv`. EXP-03
+  asked the agent to mention held-back prices, which are only in
+  `2_held_back.csv`. The first draft followed one rule and broke the other.
+- **Found by:** `check_explanation`, on the first draft of the first run.
+- **Rule changed:** EXP-01 now says to copy a held-back price and its change from
+  `2_held_back.csv`. EXP-03 now gives the exact words to use.
+- **Now enforced by:** `test_held_back_price_must_be_called_that`.
+
+## 2026-12-27: A change could be measured against an unconfirmed price
+
+- **What went wrong:** After a price was held back, the next month's change was
+  still worked out from it. The report could have shown a change based on a number
+  nobody had accepted.
+- **Found by:** Reading the script after the first run held back a tomato price.
+- **Rule changed:** DAT-04 now says that a held-back price does not count as
+  accepted, so no change is published against it.
+- **Now enforced by:** `test_no_change_is_published_against_a_held_back_price`.
+
+## 2026-12-27: An old price passed as the latest one
+
+- **What went wrong:** The strawberry source was served as a stored copy from
+  November 28, so it ended in October while the other crops had November. The
+  price check passed it without a word.
+- **Found by:** Reading the output of the first price check.
+- **Rule added:** DAT-05. When a crop's newest month is behind the others, the
+  missing month is listed as held back.
+- **Now enforced by:** `test_crop_that_ends_early_gets_a_held_back_row`.
+
+## 2026-12-27: The time of reading hid a stored copy
+
+- **What went wrong:** The web tool can return a stored copy of a page. Recording
+  the current time would make old data look fresh.
+- **Found by:** A trial read of the sources, before the first version of the rules
+  was committed. COL-03 therefore had this wording from the start.
+- **Rule added:** COL-03. Record the time of the stored copy, not the current
+  time.
+- **Now enforced by:** Review only. DAT-05 catches the result, not the cause.

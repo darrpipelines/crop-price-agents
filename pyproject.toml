@@ -1,0 +1,26 @@
+[project]
+name = "crop-price-agents"
+version = "0.1.0"
+description = "AI agents and scripts that hand off through files, with a person making the decisions"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["handoffs"]
+package-data = { handoffs = ["series.csv"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

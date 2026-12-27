@@ -36,8 +36,11 @@ person confirms it.
   silently and never correct it.
 - **DAT-03** `[check]` A price that moved more than 20% in one month is held back
   until a person releases it.
-- **DAT-04** `[check]` Compare a month only with the calendar month before it. If
-  that month has no price, publish no change.
+- **DAT-04** `[check]` Compare a month only with the calendar month before it, or
+  the same month a year before. If that month has no accepted price, publish no
+  change. A held-back price does not count as accepted.
+- **DAT-05** `[check]` When a crop's newest month is behind the other crops, list
+  the missing month as held back. An old price must never look like the latest.
 
 ## People
 

@@ -32,7 +32,7 @@ STEPS = {
     "price-collector": Step("agent", ("series.csv",), (COLLECTED,)),
     "check_prices": Step("script", (COLLECTED, RELEASES), (CHECKED, HELD_BACK)),
     "price-explainer": Step("agent", (CHECKED, HELD_BACK), (EXPLANATION,)),
-    "check_explanation": Step("script", (CHECKED, EXPLANATION), ()),
+    "check_explanation": Step("script", (CHECKED, HELD_BACK, EXPLANATION), ()),
     "build_report": Step("script", (CHECKED, HELD_BACK, EXPLANATION), (REPORT,)),
     "person": Step("person", (REPORT,), (RELEASES, DECISION)),
 }

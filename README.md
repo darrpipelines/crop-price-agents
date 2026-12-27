@@ -1,0 +1,104 @@
+# AI agents that hand off through files
+
+Two AI agents and three small scripts turn public crop prices into a short report.
+A person makes every decision. This repo shows how I work with AI agents: clear
+written rules, narrow jobs, automatic checks, and a record of what went wrong.
+
+It is a simplified, public version of a crop price workflow I built. All the data
+is public.
+
+## How it works
+
+```mermaid
+flowchart LR
+    S[(Public prices)] --> A["1. Agent collects"]
+    A -->|1_collected.csv| B["2. Script checks"]
+    B -->|2_checked.csv<br>2_held_back.csv| C["3. Agent explains"]
+    C -->|3_explanation.md| D["4. Script checks<br>the explanation"]
+    D --> E["5. Script builds<br>the report"]
+    E -->|4_report.md| P(["Person decides"])
+    P -.->|releases.csv| B
+
+    classDef agent fill:#cfe3ff,stroke:#2f6fd0,color:#111
+    classDef script fill:#d3f0d8,stroke:#2e8b47,color:#111
+    classDef person fill:#ffe0b8,stroke:#cc7a00,color:#111
+    class A,C agent
+    class B,D,E script
+    class P person
+```
+
+Blue is an agent, green is a script and orange is a person.
+
+The agents never talk to each other. Each step leaves a file, and the next step
+reads it. That gives three things:
+
+- **You can see where it went wrong.** Every step's output is a file you can open.
+- **Agents do only what needs judgment.** Scripts do the arithmetic and decide
+  what passes, so those parts give the same answer every time.
+- **A person stays in charge.** Doubtful prices are held back until someone
+  releases them by name, and no agent recommends a price or a buyer.
+
+## See a real run
+
+Open [the report from December 27, 2026](runs/2026-12-27/4_report.md). The check
+held back a 21.5% jump in the tomato price. It also noticed that the strawberry
+data ended a month early. Nobody has released the tomato price yet, so the report
+still shows October as the latest checked month.
+
+## The feedback loop
+
+When an agent gets something wrong, I fix the rule it was following, and then the
+output. A corrected output helps once. A corrected rule helps every later run.
+
+1. Find the rule that should have prevented the mistake, and add or sharpen it.
+2. Add a check or a test that fails on the old output.
+3. Rerun the step, and look for the same mistake elsewhere.
+4. Record it in [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md).
+
+One example from the first run: two rules contradicted each other about held-back
+prices. The explanation followed one and broke the other, and the check caught it.
+The fix was to the rule, and the changelog says which.
+
+## Where to look
+
+| File | What it is |
+| --- | --- |
+| [CLAUDE.md](CLAUDE.md) | The rules every agent and script follows, each with an ID |
+| [.claude/agents/](.claude/agents) | The instructions for each agent |
+| [handoffs/contracts.py](handoffs/contracts.py) | Which step reads and writes which file |
+| [handoffs/](handoffs) | The scripts that check prices, check the explanation and build the report |
+| [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md) | What went wrong, and which rule changed |
+| [ROADMAP.md](ROADMAP.md) | Where this could go next |
+
+Claude Code reads `CLAUDE.md` as
+[guidance, not as enforced settings](https://code.claude.com/docs/en/memory). That
+is why the rules that matter most also have a script or a test behind them.
+
+## Run it
+
+The checks and tests need Python 3.10 or later. They need no AI account.
+
+```bash
+pip install -e ".[dev]"
+python -m handoffs.check_prices runs/2026-12-27
+python -m handoffs.check_explanation runs/2026-12-27
+python -m handoffs.build_report runs/2026-12-27
+python -m pytest
+```
+
+To make a new run with the agents, open the repo in
+[Claude Code](https://code.claude.com/docs) and type `/price-run`.
+
+## What this version does not show yet
+
+One Claude session produced the sample run by following each agent's instructions
+in order. The agents have not yet run as separate subagents. That is the next
+stage on the [roadmap](ROADMAP.md).
+
+Claude wrote the code and the first draft of the rules, under my direction.
+
+## Data
+
+Prices are U.S. city averages from the U.S. Bureau of Labor Statistics, published
+on [FRED](https://fred.stlouisfed.org/) by the Federal Reserve Bank of St. Louis.
+The series are listed in [handoffs/series.csv](handoffs/series.csv).
