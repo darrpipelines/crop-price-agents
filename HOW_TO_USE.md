@@ -26,8 +26,9 @@ restaurant would pay a grower, and prices near you may differ.
 ## Make your own report in a browser
 
 > **Still being tested.** The first tries started correctly and then stopped, because
-> the price site was blocked. The steps below now cover that, but nobody has finished
-> a run this way yet. They follow the
+> the price site was blocked. The steps below now cover that setting, but the price site
+> may still refuse automated visits, so a new run may stop there. See the known problem in
+> [Data sources](DATA_SOURCES.md). The steps follow the
 > [Claude Code guide](https://code.claude.com/docs/en/web-quickstart).
 
 **What you need**
