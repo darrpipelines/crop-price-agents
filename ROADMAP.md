@@ -1,23 +1,54 @@
 # Roadmap
 
-Version 1 explains one idea: agents and scripts that hand off through files, with
-a person deciding. Each stage below is useful by itself, so the project can stop
-after any of them.
+Today this repo holds one finished sample run: two agents and three scripts turned
+public crop prices into a report, and stopped for a person to decide.
 
-| Stage | What it adds | Size | What it shows |
-| --- | --- | --- | --- |
-| 1. Multi-agent example | This version | Done | Handoffs, checks, feedback loop |
-| 2. Separate live agents | Run both agents as separate Claude Code subagents, and compare the result with the sample run | Small | The instructions work without help |
-| 3. Decision history | Read past decisions and releases back into the next run | Small | A person's judgment improves the next run |
-| 4. Rule testing | Run the old and new version of a rule on the same input and compare the results | Medium | Evidence that a rule change helped |
-| 5. More sources | Add wholesale prices beside retail prices, and run after each monthly release | Medium | The contract holds as inputs grow |
-| 6. Bronze, silver and gold | Store the data in Apache Iceberg tables with PySpark, built by Claude from written conventions | Large | The same approach on data pipelines |
+These are the next steps I'm considering. Each one is useful by itself, so the
+project can stop after any of them.
 
-## Order
+## 1. Run the agents separately
 
-Stage 2 comes first because it tests what version 1 claims. Stages 3 to 5 can
-come in any order. Stage 6 is close to a second project, and might deserve its own
-repo.
+**Today:** One Claude session played both agent roles for the sample run.
+
+**Next:** Start the collecting agent and the explaining agent as two separate
+agents, each seeing only its own instructions and files. Then compare their report
+with the sample.
+
+**Why:** It proves that the written instructions are clear enough by themselves.
+This comes first because the rest builds on it. It is a small step.
+
+## 2. Remember what the person decided
+
+**Today:** A person can release a held-back price, but the next run doesn't know
+about it.
+
+**Next:** Each run starts by reading the earlier decisions and the reasons given.
+
+**Why:** Nobody has to answer the same question twice. It is a small step.
+
+## 3. Test a rule before trusting it
+
+**Today:** When something goes wrong, I fix the rule and rerun that step once.
+
+**Next:** Run the old rule and the new rule on the same data, several times, and
+compare the results.
+
+**Why:** It shows whether a rule change really helped. It is a medium step.
+
+## 4. Add more price sources
+
+**Today:** The prices are monthly store prices for three crops.
+
+**Next:** Add wholesale prices, and start a run whenever new prices are published.
+
+**Why:** It shows that the same handoffs still work with more data. It is a medium
+step.
+
+## A separate project: data pipelines
+
+I also want to use this way of working on a data engineering project: raw, cleaned
+and summary tables (bronze, silver and gold) in Apache Iceberg, built with PySpark
+from written rules. It will have its own repo, because it is a different project.
 
 ## Not planned
 

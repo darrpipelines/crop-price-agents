@@ -124,7 +124,7 @@ your own Claude account and an internet connection.
 
 One Claude session produced the sample run by following each agent's instructions
 in order. The agents have not yet run as separate subagents. That is the next
-stage on the [roadmap](ROADMAP.md).
+step on the [roadmap](ROADMAP.md).
 
 Claude wrote the code and the first draft of the rules, under my direction.
 
